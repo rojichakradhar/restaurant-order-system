@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h2>Welcome back 👋</h2>
+        <p>Here's what's happening with your restaurant.</p>
+    </div>
+
+</div>
+
+
+<div class="card-grid">
+
+
+    <div class="card">
+
+        <div class="card-icon">
+            📂
+        </div>
+
+        <h3>Categories</h3>
+
+        <div class="number">
+            {{ category_count }}
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-icon">
+            🍔
+        </div>
+
+        <h3>Food Items</h3>
+
+        <div class="number">
+            {{ food_count }}
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-icon">
+            👥
+        </div>
+
+        <h3>Customers</h3>
+
+        <div class="number">
+            {{ customer_count }}
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-icon">
+            🧾
+        </div>
+
+        <h3>Total Orders</h3>
+
+        <div class="number">
+            {{ order_count }}
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <h2>Quick Actions</h2>
+
+    <br>
+
+    <a
+        href="{% url 'order_add' %}"
+        class="btn btn-primary"
+    >
+        + Create New Order
+    </a>
+
+    <a
+        href="{% url 'food_add' %}"
+        class="btn btn-edit"
+    >
+        + Add Food
+    </a>
+
+    <a
+        href="{% url 'customer_add' %}"
+        class="btn btn-secondary"
+    >
+        + Add Customer
+    </a>
+
+</div>
+
+{% endblock %}

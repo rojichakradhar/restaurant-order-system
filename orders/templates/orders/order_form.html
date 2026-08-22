@@ -1,0 +1,280 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Order{% endblock %}
+
+{% block page_title %}Order Management{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2>Create New Order</h2>
+        <p>Create an order and add multiple food items.</p>
+    </div>
+</div>
+
+
+<div class="order-form-card">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <!-- Customer -->
+        <div class="form-section">
+
+            <div class="section-title">
+                <span>👤</span>
+                Customer Information
+            </div>
+
+            <div class="form-group">
+
+                <label for="customer">
+                    Customer
+                </label>
+
+                <select
+                    name="customer"
+                    id="customer"
+                    required
+                >
+
+                    <option value="">
+                        Select Customer
+                    </option>
+
+                    {% for customer in customers %}
+
+                        <option value="{{ customer.id }}">
+                            {{ customer.name }} - {{ customer.phone }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- Order Items -->
+        <div class="form-section">
+
+            <div class="section-title">
+                <span>🍔</span>
+                Order Items
+            </div>
+
+
+            <div id="order-items">
+
+                <!-- First Item -->
+                <div class="order-item-row">
+
+                    <div class="form-group food-field">
+
+                        <label>Food</label>
+
+                        <select
+                            name="food"
+                            required
+                        >
+
+                            <option value="">
+                                Select Food
+                            </option>
+
+                            {% for food in foods %}
+
+                                <option value="{{ food.id }}">
+                                    {{ food.name }} - Rs. {{ food.price }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group quantity-field">
+
+                        <label>Quantity</label>
+
+                        <input
+                            type="number"
+                            name="quantity"
+                            min="1"
+                            value="1"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Add Another Item -->
+            <button
+                type="button"
+                class="btn btn-add-item"
+                onclick="addItem()"
+            >
+                + Add Another Item
+            </button>
+
+        </div>
+
+
+        <!-- Payment Status -->
+        <div class="form-section">
+
+            <div class="section-title">
+                <span>💳</span>
+                Payment Status
+            </div>
+
+            <div class="form-group">
+
+                <label for="payment_status">
+                    Payment Status
+                </label>
+
+                <select
+                    name="payment_status"
+                    id="payment_status"
+                    required
+                >
+
+                    <option value="Unpaid">
+                        Unpaid
+                    </option>
+
+                    <option value="Paid">
+                        Paid
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- Buttons -->
+        <div class="order-actions">
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Create Order
+            </button>
+
+            <a
+                href="{% url 'order_list' %}"
+                class="btn btn-secondary"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<script>
+
+function addItem() {
+
+    const container = document.getElementById("order-items");
+
+    const firstRow = document.querySelector(".order-item-row");
+
+    const newRow = firstRow.cloneNode(true);
+
+    // Clear the food selection
+    newRow.querySelector("select").value = "";
+
+    // Reset quantity
+    newRow.querySelector("input").value = "1";
+
+
+    // Create Remove button
+    const removeButton = document.createElement("button");
+
+    removeButton.type = "button";
+    removeButton.className = "btn btn-danger remove-item";
+    removeButton.textContent = "Remove";
+
+    removeButton.onclick = function() {
+        newRow.remove();
+    };
+
+
+    // Add Remove button to the new row
+    newRow.appendChild(removeButton);
+
+    container.appendChild(newRow);
+
+}
+
+</script>
+
+
+<style>
+
+.order-item-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.order-item-row .food-field {
+    flex: 1;
+}
+
+.order-item-row .quantity-field {
+    width: 150px;
+}
+
+.remove-item {
+    margin-bottom: 0;
+    height: 42px;
+    white-space: nowrap;
+    background: #dc2626;
+    color: white;
+    border: none;
+}
+
+.remove-item:hover {
+    background: #b91c1c;
+}
+
+@media (max-width: 700px) {
+
+    .order-item-row {
+        flex-wrap: wrap;
+    }
+
+    .order-item-row .food-field {
+        width: 100%;
+        flex: none;
+    }
+
+    .order-item-row .quantity-field {
+        width: 150px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

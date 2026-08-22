@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}Customer{% endblock %}
+
+{% block page_title %}Customer Management{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        {% if customer %}
+
+            <h2>Edit Customer</h2>
+
+            <p>
+                Update the customer information below.
+            </p>
+
+        {% else %}
+
+            <h2>Add Customer</h2>
+
+            <p>
+                Register a new restaurant customer.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<div class="form-card">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <div class="form-group">
+
+            <label for="{{ form.name.id_for_label }}">
+                Customer Name
+            </label>
+
+            {{ form.name }}
+
+            {% if form.name.errors %}
+                <div class="form-error">
+                    {{ form.name.errors }}
+                </div>
+            {% endif %}
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="{{ form.phone.id_for_label }}">
+                Phone Number
+            </label>
+
+            {{ form.phone }}
+
+            {% if form.phone.errors %}
+                <div class="form-error">
+                    {{ form.phone.errors }}
+                </div>
+            {% endif %}
+
+        </div>
+
+
+        
+
+
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                {% if customer %}
+                    Save Changes
+                {% else %}
+                    Add Customer
+                {% endif %}
+            </button>
+
+
+            <a
+                href="{% url 'customer_list' %}"
+                class="btn btn-secondary"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

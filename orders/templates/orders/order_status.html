@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Order Status{% endblock %}
+
+{% block page_title %}Order Management{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2>Update Order Status</h2>
+        <p>Change the current status of this order.</p>
+    </div>
+</div>
+
+
+<div class="status-card">
+
+    <!-- Order Information -->
+    <div class="status-order-info">
+
+        <div class="order-number">
+            Order #{{ order.id }}
+        </div>
+
+        <div class="customer-name">
+            {{ order.customer.name }}
+        </div>
+
+        <div class="order-date">
+            {{ order.order_date|date:"M d, Y - h:i A" }}
+        </div>
+
+    </div>
+
+
+    <div class="status-divider"></div>
+
+
+    <!-- Current Status -->
+    <div class="current-status">
+
+        <span class="status-label">
+            Current Status
+        </span>
+
+        {% if order.status == 'Pending' %}
+            <span class="status-badge status-pending">
+                Pending
+            </span>
+
+        {% elif order.status == 'Preparing' %}
+            <span class="status-badge status-preparing">
+                Preparing
+            </span>
+
+        {% elif order.status == 'Completed' %}
+            <span class="status-badge status-completed">
+                Completed
+            </span>
+
+        {% elif order.status == 'Cancelled' %}
+            <span class="status-badge status-cancelled">
+                Cancelled
+            </span>
+        {% endif %}
+
+    </div>
+
+
+    <!-- Update Form -->
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-group status-select-group">
+
+            <label for="status">
+                Select New Status
+            </label>
+
+            <select
+                name="status"
+                id="status"
+                required
+            >
+
+                {% for value, label in statuses %}
+
+                    <option
+                        value="{{ value }}"
+                        {% if order.status == value %}selected{% endif %}
+                    >
+                        {{ label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div class="status-actions">
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Update Status
+            </button>
+
+            <a
+                href="{% url 'order_detail' order.id %}"
+                class="btn btn-secondary"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

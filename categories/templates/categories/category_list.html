@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Categories{% endblock %}
+
+{% block page_title %}Categories{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <h2>Food Categories</h2>
+
+    <a href="{% url 'category_add' %}" class="btn btn-primary">
+        + Add Category
+    </a>
+
+</div>
+
+
+<div class="table-container">
+
+    <table class="data-table">
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Category Name</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for category in categories %}
+
+            <tr>
+
+                <td>{{ category.id }}</td>
+
+                <td>
+                    <strong>{{ category.name }}</strong>
+                </td>
+
+                <td>
+
+                    <div class="actions">
+
+                        <a
+                            href="{% url 'category_edit' category.id %}"
+                            class="btn btn-edit"
+                        >
+                            Edit
+                        </a>
+
+                        <a
+                            href="{% url 'category_delete' category.id %}"
+                            class="btn btn-delete"
+                        >
+                            Delete
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="3">
+
+                    <div class="empty-state">
+                        No categories found.
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

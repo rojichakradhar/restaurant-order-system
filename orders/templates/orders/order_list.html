@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}Orders{% endblock %}
+{% block page_title %}Order Management{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2>Order History</h2>
+        <p>View and manage all restaurant orders.</p>
+    </div>
+
+    <a href="{% url 'order_add' %}" class="btn btn-primary">
+        + Create Order
+    </a>
+</div>
+
+<div class="table-card">
+
+    {% if orders %}
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>
+                        <strong>#{{ order.id }}</strong>
+                    </td>
+
+                    <td>
+                        {{ order.customer.name }}
+                    </td>
+
+                    <td>
+                        {{ order.order_date|date:"M d, Y" }}
+                        <br>
+                        <span class="table-muted">
+                            {{ order.order_date|date:"h:i A" }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ order.items.count }}
+                    </td>
+
+                    <td>
+                        <strong>Rs. {{ order.total }}</strong>
+                    </td>
+
+                    <td>
+                        {% if order.status == 'Pending' %}
+                            <span class="status-badge status-pending">
+                                Pending
+                            </span>
+
+                        {% elif order.status == 'Preparing' %}
+                            <span class="status-badge status-preparing">
+                                Preparing
+                            </span>
+
+                        {% elif order.status == 'Completed' %}
+                            <span class="status-badge status-completed">
+                                Completed
+                            </span>
+
+                        {% elif order.status == 'Cancelled' %}
+                            <span class="status-badge status-cancelled">
+                                Cancelled
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                      {% if order.payment_status == 'Paid' %}
+                      <span class="status-badge status-completed">
+                        Paid
+                      </span>
+                      {% else %}
+                      <span class="status-badge status-pending">
+                        Unpaid
+                      </span>
+                      {% endif %}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'order_detail' order.id %}"
+                           class="btn btn-edit btn-small">
+                            View
+                        </a>
+
+                        <a href="{% url 'order_status' order.id %}"
+                           class="btn btn-secondary btn-small">
+                            Status
+                        </a>
+                    </td>
+                </tr>
+
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <div class="empty-icon">🧾</div>
+        <h3>No Orders Yet</h3>
+        <p>Create your first restaurant order to see it here.</p>
+
+        <a href="{% url 'order_add' %}" class="btn btn-primary">
+            + Create First Order
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

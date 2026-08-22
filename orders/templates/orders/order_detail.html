@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block page_title %}Order Details{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2>Order #{{ order.id }}</h2>
+        <p>View complete information about this order.</p>
+    </div>
+
+    <div>
+        <a href="{% url 'order_status' order.id %}" class="btn btn-edit">
+            Update Status
+        </a>
+
+        <a href="{% url 'order_list' %}" class="btn btn-secondary">
+            Back to Orders
+        </a>
+    </div>
+</div>
+
+
+<div class="order-detail-grid">
+
+    <!-- Customer Information -->
+    <div class="detail-card">
+
+        <div class="detail-card-header">
+            <h3>Customer Information</h3>
+        </div>
+
+        <div class="detail-info">
+
+            <div class="info-row">
+                <span class="info-label">Name</span>
+                <span>{{ order.customer.name }}</span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Phone</span>
+                <span>{{ order.customer.phone }}</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Order Information -->
+    <div class="detail-card">
+
+        <div class="detail-card-header">
+            <h3>Order Information</h3>
+        </div>
+
+        <div class="detail-info">
+
+            <div class="info-row">
+                <span class="info-label">Order ID</span>
+                <span>#{{ order.id }}</span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Date</span>
+                <span>
+                    {{ order.order_date|date:"M d, Y - h:i A" }}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Status</span>
+
+                {% if order.status == 'Pending' %}
+                    <span class="status-badge status-pending">
+                        Pending
+                    </span>
+
+                {% elif order.status == 'Preparing' %}
+                    <span class="status-badge status-preparing">
+                        Preparing
+                    </span>
+
+                {% elif order.status == 'Completed' %}
+                    <span class="status-badge status-completed">
+                        Completed
+                    </span>
+
+                {% elif order.status == 'Cancelled' %}
+                    <span class="status-badge status-cancelled">
+                        Cancelled
+                    </span>
+                {% endif %}
+            </div>
+
+
+            <!-- Payment Status -->
+            <div class="info-row">
+                <span class="info-label">Payment Status</span>
+
+                {% if order.payment_status == 'Paid' %}
+                    <span class="status-badge status-completed">
+                        Paid
+                    </span>
+                {% else %}
+                    <span class="status-badge status-pending">
+                        Unpaid
+                    </span>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Order Items -->
+
+<div class="detail-card order-items-card">
+
+    <div class="detail-card-header">
+        <h3>Order Items</h3>
+
+        <span>
+            {{ order.items.count }}
+            item{{ order.items.count|pluralize }}
+        </span>
+    </div>
+
+
+    <div class="order-detail-table-wrapper">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Food</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in order.items.all %}
+
+                <tr>
+
+                    <td>
+                        <strong>{{ item.food.name }}</strong>
+                    </td>
+
+                    <td>
+                        {{ item.food.category.name }}
+                    </td>
+
+                    <td>
+                        Rs. {{ item.price }}
+                    </td>
+
+                    <td>
+                        {{ item.quantity }}
+                    </td>
+
+                    <td>
+                        <strong>
+                            Rs. {{ item.subtotal }}
+                        </strong>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- Total -->
+
+    <div class="order-total-section">
+
+        <div>
+            <span>Total Amount</span>
+            <strong>
+                Rs. {{ order.total }}
+            </strong>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

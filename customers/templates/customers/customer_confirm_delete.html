@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Customer{% endblock %}
+
+{% block page_title %}Delete Customer{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2>Delete Customer</h2>
+        <p>Remove a customer from your restaurant records.</p>
+    </div>
+</div>
+
+
+<div class="delete-card">
+
+    <div class="delete-icon">
+        ⚠️
+    </div>
+
+    <h2>Are you sure?</h2>
+
+    <p>
+        You are about to delete the customer
+        <strong>"{{ customer.name }}"</strong>.
+    </p>
+
+    <p class="delete-warning">
+        This action cannot be undone.
+    </p>
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn btn-delete">
+                Yes, Delete
+            </button>
+
+            <a
+                href="{% url 'customer_list' %}"
+                class="btn btn-secondary"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

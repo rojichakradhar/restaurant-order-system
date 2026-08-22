@@ -1,0 +1,131 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        Restaurant Order System
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🍽️
+            </div>
+
+            <div>
+                <h2>Restaurant</h2>
+                <span>Order System</span>
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <a href="{% url 'home' %}" class="nav-link">
+                <span>🏠</span>
+                Dashboard
+            </a>
+
+            <a href="{% url 'category_list' %}" class="nav-link">
+                <span>📂</span>
+                Categories
+            </a>
+
+            <a href="{% url 'food_list' %}" class="nav-link">
+                <span>🍔</span>
+                Foods
+            </a>
+
+            <a href="{% url 'customer_list' %}" class="nav-link">
+                <span>👥</span>
+                Customers
+            </a>
+
+            <a href="{% url 'order_list' %}" class="nav-link">
+                <span>🧾</span>
+                Orders
+            </a>
+
+            <div class="nav-divider"></div>
+
+            <a href="/admin/" class="nav-link">
+                <span>⚙️</span>
+                Admin
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+            Restaurant Management
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h1>
+                    {% block page_title %}
+                    Dashboard
+                    {% endblock %}
+                </h1>
+            </div>
+
+            <div class="user-area">
+                👤 Admin
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="content">
+
+            {% block content %}
+
+            {% endblock %}
+
+        </section>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
